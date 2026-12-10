@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script>
+        $( function() {
+          $('div').html('<h1>Hello</h1>')  // == .innerHTML ==> .textContent
+          // $('div:first-child').html('<h1>Jquery</h1>')
+          $('div').eq(0).html('<h1>Jquery</h1>')
+        })
+        $( function() {
+            $('.item').css('color', 'orange')
+            $('.item.select').css('background-color','yellow')
+
+            $('button').on('click', function() {
+                $('#output')
+                    //.html('<h2>안농하세오?</h2>')
+                    .text('<h2>안농하세오?</h2>')
+                    .append('<h3>제이쿼리 연습입니다</h3>')
+                    .css('text-decoration', 'underline')
+            })
+        })
+    </script>
+</head>
+<body>
+    <h1>Jquery 테스트</h1>
+    <div class="item">Div 1</div>
+    <div class="item select">Div 2</div>
+    <div class="item">Div 3</div>
+    <div class="item">Div 4</div>
+    <button>Ok</button>
+    <div id="output"></div>
+</body>
+</html>
