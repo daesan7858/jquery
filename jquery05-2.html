@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let array = [
+            {name: 'Naver',     link: 'https://www.naver.com'},
+            {name: 'Nate',      link: 'https://www.nate.com'},
+            {name: 'Daum',      link: 'https://www.daum.net'},
+            {name: 'Google',    link: 'https://www.google.com'},
+            {name: 'Microsoft', link: 'https://www.microsoft.com'}
+        ]
+
+        window.onload = function() {
+            let tag = ''
+
+            array.forEach( function(item, i) {
+                console.log(item)
+                tag += '<a href="'+item.link+'">'
+                tag += '<h2>' + item.name + '</h2>'
+                tag += '</a>'
+            })
+
+            tag += '<select name="portal">'
+            tag += '<option>선택</option>'
+            array.forEach(function (item) {
+                tag += `<option value="${item.link}">${item.name}</option>`
+            })
+
+            tag += '</select>'
+
+            document.body.innerHTML = tag;
+
+            const selectEl = document.querySelector('select')
+            selectEl.addEventListener('change', function() {
+                const optionEl = document.querySelector('select>option:checked')
+                console.dir(optionEl)
+                location.href = optionEl.value;
+            })
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

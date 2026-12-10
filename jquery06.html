@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            width: 200px; height: 200px;
+            position: relative;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery.min.js"></script>
+    <script>
+        $(function() {
+            $('img').animate({left: '+=100'}, 1000) // 위치 이동
+            $('img').animate({width: '+=100'}, 2000) // 크기 변경
+            $('img').animate({height: '+=100'}, 1500) // 크기 변경
+
+            // 7초 후에 그림을 사라지게 한다
+            setTimeout(function() {
+                // 애니메이션 큐를 제거한다
+                $('img').clearQueue();
+                $('img').hide();
+            },
+            7 * 1000)
+        })
+    </script>
+</head>
+<body>
+    <img src="images/Koala.jpg">
+</body>
+</html>
